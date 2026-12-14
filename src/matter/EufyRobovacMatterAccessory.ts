@@ -218,6 +218,13 @@ export class EufyRobovacMatterAccessory extends BaseMatterAccessory {
   // ─── Handlers ──────────────────────────────────────────────────────
 
   private async handleIdentify(request: MatterRequests.IdentifyRequest): Promise<void> {
+    // A time of 0 means stop identifying (an explicit stop, or Homebridge ending an
+    // identify early). The locate sound is a momentary beep, so there is nothing to
+    // stop — and playing it again here would make the robot beep a second time.
+    if (request.identifyTime === 0) {
+      this.logDebug('identify stop requested — nothing to stop');
+      return;
+    }
     this.logInfo(`identify requested (identifyTime=${request.identifyTime}s) — playing sound to locate`);
     this.ensureConnected();
     try {

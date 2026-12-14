@@ -416,7 +416,7 @@ describe('EufyRobovacMatterAccessory', () => {
     });
   });
 
-  // ─── Handler: identify (3 tests) ─────────────────────────────────
+  // ─── Handler: identify (5 tests) ─────────────────────────────────
 
   describe('Handler: identify', () => {
     it('should call robovac.locate(true) when identify is requested', async () => {
@@ -424,6 +424,21 @@ describe('EufyRobovacMatterAccessory', () => {
       robovac.connected = true;
       await accessory.handlers!.identify.identify({ identifyTime: 5 });
       expect(robovac.locate).toHaveBeenCalledWith(true);
+    });
+
+    it('should not play the locate sound when an identify is stopped (identifyTime 0)', async () => {
+      const accessory = makeAccessory();
+      robovac.connected = true;
+      await accessory.handlers!.identify.identify({ identifyTime: 0 });
+      expect(robovac.locate).not.toHaveBeenCalled();
+    });
+
+    it('should resolve an identify stop even when disconnected', async () => {
+      const accessory = makeAccessory({}, { connected: false });
+      await expect(
+        accessory.handlers!.identify.identify({ identifyTime: 0 }),
+      ).resolves.toBeUndefined();
+      expect(robovac.locate).not.toHaveBeenCalled();
     });
 
     it('should throw when disconnected', async () => {
