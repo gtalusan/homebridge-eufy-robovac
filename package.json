@@ -16,6 +16,8 @@
   },
   "keywords": [
     "homebridge-plugin",
+    "supports-hap",
+    "supports-matter",
     "homebridge-eufy-robovac",
     "eufy",
     "robovac",
